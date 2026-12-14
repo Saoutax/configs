@@ -1,0 +1,15 @@
+{
+  "name": "@saoutax/fixture-basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@saoutax/config": "workspace:*"
+  }
+}

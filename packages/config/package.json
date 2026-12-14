@@ -1,0 +1,76 @@
+{
+  "name": "@saoutax/config",
+  "version": "0.1.0",
+  "description": "Personal shared frontend configuration presets for oxlint, oxfmt, and TypeScript.",
+  "keywords": [
+    "config",
+    "formatter",
+    "linter",
+    "oxc",
+    "oxfmt",
+    "oxlint",
+    "tsconfig",
+    "typescript"
+  ],
+  "homepage": "https://github.com/Saoutax/configs#readme",
+  "bugs": {
+    "url": "https://github.com/Saoutax/configs/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Saoutax/configs.git",
+    "directory": "packages/config"
+  },
+  "files": [
+    "dist",
+    "tsconfig.base.json"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./oxfmt": {
+      "types": "./dist/oxfmt.d.mts",
+      "import": "./dist/oxfmt.mjs",
+      "default": "./dist/oxfmt.mjs"
+    },
+    "./oxlint": {
+      "types": "./dist/oxlint.d.mts",
+      "import": "./dist/oxlint.mjs",
+      "default": "./dist/oxlint.mjs"
+    },
+    "./package.json": "./package.json",
+    "./tsconfig": "./tsconfig.base.json",
+    "./tsconfig.json": "./tsconfig.base.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "oxfmt": ">=0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": ">=7.0.2009",
+    "typescript": ">=6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "oxfmt": {
+      "optional": true
+    },
+    "oxlint": {
+      "optional": true
+    },
+    "oxlint-tsgolint": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

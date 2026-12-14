@@ -1,0 +1,49 @@
+{
+  "name": "@saoutax/config-cli",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI to scaffold @saoutax/config presets into a project.",
+  "keywords": [
+    "cli",
+    "config",
+    "oxfmt",
+    "oxlint",
+    "scaffold",
+    "tsconfig"
+  ],
+  "homepage": "https://github.com/Saoutax/configs#readme",
+  "bugs": {
+    "url": "https://github.com/Saoutax/configs/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Saoutax/configs.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "saoutax-config": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

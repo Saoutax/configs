@@ -1,0 +1,7 @@
+{
+  "extends": "@saoutax/config/tsconfig",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["oxlint.config.ts", "oxfmt.config.ts", "vitest.config.ts", "tests/**/*.ts"]
+}

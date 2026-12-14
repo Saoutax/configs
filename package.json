@@ -1,0 +1,31 @@
+{
+  "name": "configs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter \"./packages/*\" build",
+    "check": "pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "format": "oxfmt . && pnpm --filter @saoutax/fixture-basic format",
+    "format:check": "oxfmt --check . && pnpm --filter @saoutax/fixture-basic format:check",
+    "lint": "oxlint --disable-nested-config && pnpm --filter @saoutax/fixture-basic lint",
+    "lint:fix": "oxlint --disable-nested-config --fix && pnpm --filter @saoutax/fixture-basic lint:fix",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && pnpm --filter \"./packages/*\" typecheck && pnpm --filter @saoutax/fixture-basic typecheck"
+  },
+  "devDependencies": {
+    "@saoutax/config": "workspace:*",
+    "@saoutax/config-cli": "workspace:*",
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.10",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

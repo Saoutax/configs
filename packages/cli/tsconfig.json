@@ -1,0 +1,8 @@
+{
+  "extends": "@saoutax/config/tsconfig",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "tsdown.config.ts"]
+}
