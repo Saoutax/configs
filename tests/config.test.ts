@@ -67,10 +67,10 @@ describe('@saoutax/config exports', () => {
 
         expect(parsed).toMatchObject({
             compilerOptions: {
-                target: 'ES2024',
-                lib: ['ES2024'],
-                module: 'ESNext',
-                moduleResolution: 'Bundler',
+                target: 'ESNext',
+                lib: ['ESNext'],
+                module: 'NodeNext',
+                moduleResolution: 'NodeNext',
                 moduleDetection: 'force',
                 strict: true,
                 noUncheckedIndexedAccess: true,

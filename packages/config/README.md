@@ -58,10 +58,27 @@ export default defineConfig({
 
 ### TypeScript
 
+`@saoutax/config/tsconfig` 默认使用 `target: "ESNext"`、`lib: ["ESNext"]` 与 `module` / `moduleResolution: "NodeNext"`（相对导入需带 `.js` 后缀）。
+
 ```json
 {
     "extends": "@saoutax/config/tsconfig",
     "compilerOptions": {
+        "noEmit": true
+    },
+    "include": ["src"]
+}
+```
+
+前端打包器项目（如 Vite）如需使用 DOM 类型或无后缀导入，可按需覆盖：
+
+```json
+{
+    "extends": "@saoutax/config/tsconfig",
+    "compilerOptions": {
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
         "noEmit": true
     },
     "include": ["src"]
