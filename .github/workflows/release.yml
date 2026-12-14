@@ -3,7 +3,8 @@ name: Release
 on:
   push:
     tags:
-      - 'v*'
+      - '@saoutax/config@*'
+      - '@saoutax/config-cli@*'
 
 permissions:
   contents: read
@@ -15,14 +16,15 @@ concurrency:
 
 jobs:
   publish:
-    name: Publish packages
+    name: Publish package
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Verify tag matches package versions
+      - name: Verify release tag
+        id: verify
         run: bash scripts/verify-release-tag.sh "$GITHUB_REF_NAME"
 
       - name: Setup pnpm
@@ -43,10 +45,6 @@ jobs:
       - name: Run full verification
         run: pnpm check
 
-      - name: Publish @saoutax/config to npm
-        working-directory: packages/config
-        run: npm publish --provenance --access public
-
-      - name: Publish @saoutax/config-cli to npm
-        working-directory: packages/cli
+      - name: Publish ${{ steps.verify.outputs.package_name }} to npm
+        working-directory: ${{ steps.verify.outputs.package_dir }}
         run: npm publish --provenance --access public

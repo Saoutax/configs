@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Verify that the release tag (vX.Y.Z) matches all published workspace package versions.
+# Verify that the release tag (<package-name>@X.Y.Z) matches the target workspace package version.
 tag="${1:-${GITHUB_REF_NAME:-}}"
 
 if [[ -z "$tag" ]]; then
@@ -9,14 +9,47 @@ if [[ -z "$tag" ]]; then
     exit 1
 fi
 
-tag_version="${tag#v}"
+pkg_name="${tag%@*}"
+tag_version="${tag##*@}"
 
-for pkg in packages/config/package.json packages/cli/package.json; do
-    pkg_version="$(node -p "require('./$pkg').version")"
-    if [[ "$pkg_version" != "$tag_version" ]]; then
-        echo "Error: tag version ($tag_version) does not match $pkg version ($pkg_version)." >&2
+if [[ -z "$pkg_name" || -z "$tag_version" || "$pkg_name" == "$tag" ]]; then
+    echo "Error: invalid release tag '$tag'. Expected '<package-name>@<version>'." >&2
+    exit 1
+fi
+
+case "$pkg_name" in
+    @saoutax/config)
+        pkg_dir="packages/config"
+        ;;
+    @saoutax/config-cli)
+        pkg_dir="packages/cli"
+        ;;
+    *)
+        echo "Error: unsupported package '$pkg_name' in release tag '$tag'." >&2
         exit 1
-    fi
-done
+        ;;
+esac
 
-echo "Verified release tag $tag matches all package versions ($tag_version)."
+pkg_json="$pkg_dir/package.json"
+actual_name="$(node -p "require('./$pkg_json').name")"
+actual_version="$(node -p "require('./$pkg_json').version")"
+
+if [[ "$actual_name" != "$pkg_name" ]]; then
+    echo "Error: $pkg_json name ($actual_name) does not match tag package ($pkg_name)." >&2
+    exit 1
+fi
+
+if [[ "$actual_version" != "$tag_version" ]]; then
+    echo "Error: tag version ($tag_version) does not match $pkg_json version ($actual_version)." >&2
+    exit 1
+fi
+
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+    {
+        echo "package_name=$pkg_name"
+        echo "package_dir=$pkg_dir"
+        echo "version=$tag_version"
+    } >>"$GITHUB_OUTPUT"
+fi
+
+echo "Verified release tag $tag matches $pkg_json ($actual_name@$actual_version)."
